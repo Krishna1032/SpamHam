@@ -30,11 +30,10 @@ def main():
     )
     decision_tree_model = spam_classifier.train_decision_tree(X_train_features, Y_train)
     random_forest_model = spam_classifier.train_random_forest(X_train_features, Y_train)
-    bagging_classifier_model = spam_classifier.train_bagging_classifier(
-        X_train_features, Y_train
-    )
+    bagging_classifier_model = spam_classifier.train_bagging_classifier(X_train_features, Y_train)
     GaussianNB_model = spam_classifier.train_GaussianNB(X_train_features, Y_train)
     svm_model = spam_classifier.train_svm(X_train_features, Y_train)
+    mlp_model = spam_classifier.train_mlp(X_train_features,Y_train)
 
     with st.container():
         st.write("---")
@@ -56,30 +55,19 @@ def main():
                 )
                 st.success(f"Prediction (Logistic Regression): {result}")
 
-            # # Evaluate the model on the test set
-            # Y_test_predicted = logistic_regression_model.predict(X_test_features)
-            # accuracy = accuracy_score(Y_test, Y_test_predicted)
-            # precision = precision_score(Y_test, Y_test_predicted)
-            # recall = recall_score(Y_test, Y_test_predicted)
-
-            # # Display metrics
-            # st.info(f"Accuracy (Logistic Regression): {accuracy:.2f}")
-            # st.info(f"Precision (Logistic Regression): {precision:.2f}")
-            # st.info(f"Recall (Logistic Regression): {recall:.2f}")
-
             if st.button("Bagging Classifier"):
                 input_data_features = feature_extraction.transform([user_input])
                 result = spam_classifier.predict_and_display(
                     bagging_classifier_model, input_data_features, feature_extraction
                 )
-                st.success(f"Prediction (Decision Tree): {result}")
+                st.success(f"Prediction (Bagging Classifier): {result}")
 
             if st.button("Random Forest"):
                 input_data_features = feature_extraction.transform([user_input])
                 result = spam_classifier.predict_and_display(
                     random_forest_model, input_data_features, feature_extraction
                 )
-                st.success(f"Prediction (Decision Tree): {result}")
+                st.success(f"Prediction (Random Forest): {result}")
 
             if st.button("Decision Tree"):
                 input_data_features = feature_extraction.transform([user_input])
@@ -88,8 +76,8 @@ def main():
                 )
                 st.success(f"Prediction (Decision Tree): {result}")
 
-            # # Evaluate the model on the test set
-            # Y_test_predicted = decision_tree_model.predict(X_test_features)
+            # Evaluate the model on the test set
+            # decision_tree_predict = decision_tree_model.predict(X_test_features)
             # accuracy = accuracy_score(Y_test, Y_test_predicted)
             # precision = precision_score(Y_test, Y_test_predicted)
             # recall = recall_score(Y_test, Y_test_predicted)
@@ -104,14 +92,36 @@ def main():
                 result = spam_classifier.predict_and_display(
                     GaussianNB_model, input_data_features, feature_extraction
                 )
-                st.success(f"Prediction (Decision Tree): {result}")
+                st.success(f"Prediction (Naive Bays): {result}")
 
             if st.button("SVM"):
                 input_data_features = feature_extraction.transform([user_input])
                 result = spam_classifier.predict_and_display(
                     svm_model, input_data_features, feature_extraction
                 )
-                st.success(f"Prediction (Decision Tree): {result}")
+                st.success(f"Prediction (SVM): {result}")
+
+            if st.button("MLP"):
+                input_data_features = feature_extraction.transform([user_input])
+                result = spam_classifier.predict_and_display(
+                    mlp_model, input_data_features, feature_extraction
+                )
+                st.success(f"Prediction (MLP): {result}")
+
+            def prediction_status(model):
+                prediction = model.predict(X_test_features.toarray())
+                accuracy = accuracy_score(Y_test, prediction)
+                precision = precision_score(Y_test, prediction)
+                recall = recall_score(Y_test, prediction)
+                return accuracy, precision, recall
+            
+            #print (prediction_status(decision_tree_model))
+            #print (prediction_status(random_forest_model))
+            #print (prediction_status(GaussianNB_model))
+            #print (prediction_status(svm_model))
+            #print (prediction_status(mlp_model))
+            #print (prediction_status(logistic_regression_model))
+            #print (prediction_status(bagging_classifier_model))
 
         with col2:
             lottie_animation = load_lottie("./animation/classifier.json")
@@ -158,18 +168,63 @@ def main():
                 subject_text + " " + body_text + " " + image_text + " " + html_text
             )
 
-            if st.button("Predict (Decision Tree)", key="decision_tree"):
+            if st.button("Logistic Regression", key="logistic_regression"):
+                input_data_features = feature_extraction.transform([email_text])
+                result = spam_classifier.predict_and_display(
+                    logistic_regression_model, email_text, feature_extraction
+                )
+                st.success(f"Prediction (Logistic Regression): {result}")
+            
+            if st.button("Bagging Classifier", key="bagging_classifier"):
+                input_data_features = feature_extraction.transform([email_text])
+                result = spam_classifier.predict_and_display(
+                    bagging_classifier_model, email_text, feature_extraction
+                )
+                st.success(f"Prediction (Bagging Classifier): {result}")
+
+            if st.button("Random Forest", key = "random_forest"):
+                input_data_features = feature_extraction.transform([email_text])
+                result = spam_classifier.predict_and_display(
+                    random_forest_model, email_text, feature_extraction
+                )
+                st.success(f"Prediction (Random Forest): {result}")
+
+            if st.button("Decision Tree", key="decision_tree"):
                 input_data_features = feature_extraction.transform([email_text])
                 result = spam_classifier.predict_and_display(
                     decision_tree_model, email_text, feature_extraction
                 )
-                st.success(f"Prediction (Decision Tree): {result}")
+                st.success(f"Prediction (Random Forest): {result}")
+
+            if st.button("Naive Bays", key = "naive_bays"):
+                input_data_features = feature_extraction.transform([email_text])
+                result = spam_classifier.predict_and_display(
+                    GaussianNB_model, email_text, feature_extraction
+                )
+                st.success(f"Prediction (Naive Bays): {result}")
+
+            if st.button("SVM", key = "svm"):
+                input_data_features = feature_extraction.transform([email_text])
+                result = spam_classifier.predict_and_display(
+                    svm_model, email_text, feature_extraction
+                )
+                st.success(f"Prediction (SVM): {result}")
+
+            if st.button("MLP", key = "mlp"):
+                input_data_features = feature_extraction.transform([email_text])
+                result = spam_classifier.predict_and_display(
+                    mlp_model, email_text, feature_extraction
+                )
+                st.success(f"Prediction (SVM): {result}")
 
             # To check in terminal
             prediction_result = spam_classifier.predict_and_display(
                 logistic_regression_model, email_text, feature_extraction
             )
             print(f"The email is predicted as: {prediction_result}")
+
+
+
 
 
 if __name__ == "__main__":

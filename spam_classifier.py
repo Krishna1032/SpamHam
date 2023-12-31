@@ -84,6 +84,11 @@ class SpamClassifier:
         model = SVC(kernel="linear", random_state=42)
         model.fit(X_train_features, Y_train)
         return model
+    
+    def train_mlp(self, X_train_feature, Y_train):
+        model = MLPClassifier()
+        model.fit(X_train_feature, Y_train)
+        return model
 
     def calculate_metrics(self, model, X_test_features, Y_test):
         prediction = model.predict(X_test_features)
@@ -103,3 +108,5 @@ class SpamClassifier:
             "ham" if prediction[0] == 0 else "spam"
         )  # Reverse the encoding for display
         return result
+
+    
