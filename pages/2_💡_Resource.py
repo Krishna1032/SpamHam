@@ -24,7 +24,7 @@ This can be used to calculate the probability of a word having a positive or neg
 
     with icon:
         lottie_animation = load_lottie("./animation/ai.json")
-        st_lottie(lottie_animation, height=300, width=300, key="ai")
+        st_lottie(lottie_animation, height=300, width=300, key="ai", speed=2)
 
 with st.container():
     st.write("---")
@@ -57,7 +57,7 @@ with st.container():
     st.write(
         """K-nearest neighbors (k-NN) is a pattern recognition algorithm that uses training datasets to find the k closest relatives in future examples. 
 
-    When k-NN is used in classification, you calculate to place data within the category of its nearest neighbor. If  k = 1, then it would be placed in the class nearest 1. K is classified by a plurality poll of its neighbors.
+When k-NN is used in classification, you calculate to place data within the category of its nearest neighbor. If  k = 1, then it would be placed in the class nearest 1. K is classified by a plurality poll of its neighbors.
 
     """
     )
