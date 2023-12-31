@@ -23,9 +23,7 @@ This can be used to calculate the probability of a word having a positive or neg
         )
 
     with icon:
-        lottie_animation = load_lottie(
-            "/Users/shinigami/Downloads/spam/animation/ai.json"
-        )
+        lottie_animation = load_lottie("./animation/ai.json")
         st_lottie(lottie_animation, height=300, width=300, key="ai")
 
 with st.container():
@@ -36,12 +34,12 @@ with st.container():
         st.write(
             """Naive Bayes calculates the possibility of whether a data point belongs within a certain category or does not. In text analysis, it can be used to categorize words or phrases as belonging to a preset “tag” (classification) or not. For example:"""
         )
-        st.image("/Users/shinigami/Downloads/spam/animation/table.webp", width=600)
+        st.image("./animation/table.webp", width=600)
 
         st.write(
             """To decide whether or not a phrase should be tagged as “sports,” you need to calculate:"""
         )
-        st.image("/Users/shinigami/Downloads/spam/animation/formula.webp", width=400)
+        st.image("./animation/formula.webp", width=400)
         st.write(
             """Or… the probability of A, if B is true, is equal to the probability of B, if A is true, times the probability of A being true, divided by the probability of B being true."""
         )
@@ -50,9 +48,7 @@ with st.container():
         st.write("##")
         st.write("##")
         st.write("##")
-        lottie_animation = load_lottie(
-            "/Users/shinigami/Downloads/spam/animation/algorithm.json"
-        )
+        lottie_animation = load_lottie("./animation/algorithm.json")
         st_lottie(lottie_animation, height=350, width=350, key="algorithm")
 
 with st.container():
@@ -65,9 +61,7 @@ with st.container():
 
     """
     )
-    lottie_animation = load_lottie(
-        "/Users/shinigami/Downloads/spam/animation/robot.json"
-    )
+    lottie_animation = load_lottie("./animation/robot.json")
     st_lottie(lottie_animation, height=350, width=350, key="robot")
 
     st.write("---")
@@ -78,7 +72,7 @@ with st.container():
 To continue with the sports example, this is how the decision tree works:"""
     )
 
-    st.image("/Users/shinigami/Downloads/spam/animation/decision-tree-sports.webp")
+    st.image("./animation/decision-tree-sports.webp")
 
     st.write("---")
     st.subheader("Random Forest")
@@ -88,7 +82,7 @@ To continue with the sports example, this is how the decision tree works:"""
 It, essentially, averages your data to connect it to the nearest tree on the data scale. Random forest models are helpful as they remedy for the decision tree’s problem of “forcing” data points within a category unnecessarily. """
     )
 
-    st.image("/Users/shinigami/Downloads/spam/animation/random_forest.png")
+    st.image("./animation/random_forest.png")
 
     st.write("---")
     st.subheader("Support Vector Machines")
@@ -98,7 +92,7 @@ It, essentially, averages your data to connect it to the nearest tree on the dat
 For a simple visual explanation, we’ll use two tags: red and blue, with two data features: X and Y, then train our classifier to output an X/Y coordinate as either red or blue."""
     )
 
-    st.image("/Users/shinigami/Downloads/spam/animation/svm-example-1.webp")
+    st.image("./animation/svm-example-1.webp")
     st.write("#")
 
     st.write(
@@ -107,14 +101,14 @@ For a simple visual explanation, we’ll use two tags: red and blue, with two da
 In order to maximize machine learning, the best hyperplane is the one with the largest distance between each tag:"""
     )
 
-    st.image("/Users/shinigami/Downloads/spam/animation/svm-example-2.webp")
+    st.image("./animation/svm-example-2.webp")
     st.write("#")
 
     st.write(
         """However, as data sets become more complex, it may not be possible to draw a single line to classify the data into two camps:"""
     )
 
-    st.image("/Users/shinigami/Downloads/spam/animation/svm-example-3.webp")
+    st.image("./animation/svm-example-3.webp")
     st.write("#")
 
     st.write(
@@ -123,7 +117,7 @@ In order to maximize machine learning, the best hyperplane is the one with the l
 Mapped back to two dimensions with the best hyperplane, it looks like this:"""
     )
 
-    st.image("/Users/shinigami/Downloads/spam/animation/svm-example-4.webp")
+    st.image("./animation/svm-example-4.webp")
     st.write("#")
     st.write(
         """SVM allows for more accurate machine learning because it’s multidimensional."""

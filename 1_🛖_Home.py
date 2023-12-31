@@ -23,9 +23,7 @@ def main():
 
         with right:
             st.write("##")
-            lottie_animation = load_lottie(
-                "/Users/shinigami/Downloads/spam/animation/email.json"
-            )
+            lottie_animation = load_lottie("./animation/email.json")
             st_lottie(lottie_animation, height=300, width=300, key="email")
 
     with st.container():

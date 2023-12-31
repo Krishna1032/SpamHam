@@ -114,9 +114,7 @@ def main():
                 st.success(f"Prediction (Decision Tree): {result}")
 
         with col2:
-            lottie_animation = load_lottie(
-                "/Users/shinigami/Downloads/spam/animation/classifier.json"
-            )
+            lottie_animation = load_lottie("./animation/classifier.json")
             st_lottie(lottie_animation, height=300, width=300, key="email")
 
     with st.container():
