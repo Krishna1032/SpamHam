@@ -3,21 +3,12 @@ from streamlit_lottie import st_lottie
 import streamlit as st
 import json
 import numpy as np
-from utils import load_lottie, accuracy, precision, recall
+from utils import load_lottie, MODEL1, MODEL2
 import pydeck as pdk
 import pandas as pd
 
 
 # from email_extract import parse_email  # Assuming you have a function to parse email
-
-acc_data = pd.DataFrame(list(accuracy.items()), columns=["Classifier", "Accuracy"])
-acc_data.set_index("Classifier", inplace=True)
-
-prec_data = pd.DataFrame(list(precision.items()), columns=["Classifier", "Accuracy"])
-prec_data.set_index("Classifier", inplace=True)
-
-rec_data = pd.DataFrame(list(recall.items()), columns=["Classifier", "Accuracy"])
-rec_data.set_index("Classifier", inplace=True)
 
 
 def main():
@@ -34,6 +25,39 @@ def main():
             st.write("Welcome to the Spam Classifier Web App!")
             st.write("##")
             option = st.selectbox("Choose a model:", ["Model 1", "Model 2"])
+            if option == "Model 1":
+                acc_data = pd.DataFrame(
+                    list(MODEL1["accuracy"].items()), columns=["Classifier", "Accuracy"]
+                )
+                acc_data.set_index("Classifier", inplace=True)
+
+                prec_data = pd.DataFrame(
+                    list(MODEL1["precision"].items()),
+                    columns=["Classifier", "Accuracy"],
+                )
+                prec_data.set_index("Classifier", inplace=True)
+
+                rec_data = pd.DataFrame(
+                    list(MODEL1["recall"].items()), columns=["Classifier", "Accuracy"]
+                )
+                rec_data.set_index("Classifier", inplace=True)
+
+            if option == "Model 2":
+                acc_data = pd.DataFrame(
+                    list(MODEL2["accuracy"].items()), columns=["Classifier", "Accuracy"]
+                )
+                acc_data.set_index("Classifier", inplace=True)
+
+                prec_data = pd.DataFrame(
+                    list(MODEL2["precision"].items()),
+                    columns=["Classifier", "Accuracy"],
+                )
+                prec_data.set_index("Classifier", inplace=True)
+
+                rec_data = pd.DataFrame(
+                    list(MODEL2["recall"].items()), columns=["Classifier", "Accuracy"]
+                )
+                rec_data.set_index("Classifier", inplace=True)
 
         with right:
             st.write("##")
