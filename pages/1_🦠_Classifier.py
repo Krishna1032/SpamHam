@@ -30,10 +30,12 @@ def main():
     )
     decision_tree_model = spam_classifier.train_decision_tree(X_train_features, Y_train)
     random_forest_model = spam_classifier.train_random_forest(X_train_features, Y_train)
-    bagging_classifier_model = spam_classifier.train_bagging_classifier(X_train_features, Y_train)
+    bagging_classifier_model = spam_classifier.train_bagging_classifier(
+        X_train_features, Y_train
+    )
     GaussianNB_model = spam_classifier.train_GaussianNB(X_train_features, Y_train)
     svm_model = spam_classifier.train_svm(X_train_features, Y_train)
-    mlp_model = spam_classifier.train_mlp(X_train_features,Y_train)
+    # mlp_model = spam_classifier.train_mlp(X_train_features,Y_train)
 
     with st.container():
         st.write("---")
@@ -114,14 +116,14 @@ def main():
                 precision = precision_score(Y_test, prediction)
                 recall = recall_score(Y_test, prediction)
                 return accuracy, precision, recall
-            
-            #print (prediction_status(decision_tree_model))
-            #print (prediction_status(random_forest_model))
-            #print (prediction_status(GaussianNB_model))
-            #print (prediction_status(svm_model))
-            #print (prediction_status(mlp_model))
-            #print (prediction_status(logistic_regression_model))
-            #print (prediction_status(bagging_classifier_model))
+
+            # print (prediction_status(decision_tree_model))
+            # print (prediction_status(random_forest_model))
+            # print (prediction_status(GaussianNB_model))
+            # print (prediction_status(svm_model))
+            # print (prediction_status(mlp_model))
+            # print (prediction_status(logistic_regression_model))
+            # print (prediction_status(bagging_classifier_model))
 
         with col2:
             lottie_animation = load_lottie("./animation/classifier.json")
@@ -174,7 +176,7 @@ def main():
                     logistic_regression_model, email_text, feature_extraction
                 )
                 st.success(f"Prediction (Logistic Regression): {result}")
-            
+
             if st.button("Bagging Classifier", key="bagging_classifier"):
                 input_data_features = feature_extraction.transform([email_text])
                 result = spam_classifier.predict_and_display(
@@ -182,7 +184,7 @@ def main():
                 )
                 st.success(f"Prediction (Bagging Classifier): {result}")
 
-            if st.button("Random Forest", key = "random_forest"):
+            if st.button("Random Forest", key="random_forest"):
                 input_data_features = feature_extraction.transform([email_text])
                 result = spam_classifier.predict_and_display(
                     random_forest_model, email_text, feature_extraction
@@ -196,21 +198,21 @@ def main():
                 )
                 st.success(f"Prediction (Random Forest): {result}")
 
-            if st.button("Naive Bays", key = "naive_bays"):
+            if st.button("Naive Bays", key="naive_bays"):
                 input_data_features = feature_extraction.transform([email_text])
                 result = spam_classifier.predict_and_display(
                     GaussianNB_model, email_text, feature_extraction
                 )
                 st.success(f"Prediction (Naive Bays): {result}")
 
-            if st.button("SVM", key = "svm"):
+            if st.button("SVM", key="svm"):
                 input_data_features = feature_extraction.transform([email_text])
                 result = spam_classifier.predict_and_display(
                     svm_model, email_text, feature_extraction
                 )
                 st.success(f"Prediction (SVM): {result}")
 
-            if st.button("MLP", key = "mlp"):
+            if st.button("MLP", key="mlp"):
                 input_data_features = feature_extraction.transform([email_text])
                 result = spam_classifier.predict_and_display(
                     mlp_model, email_text, feature_extraction
@@ -222,9 +224,6 @@ def main():
                 logistic_regression_model, email_text, feature_extraction
             )
             print(f"The email is predicted as: {prediction_result}")
-
-
-
 
 
 if __name__ == "__main__":

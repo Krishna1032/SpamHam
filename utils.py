@@ -7,31 +7,31 @@ def load_lottie(filepath: str):
 
 
 accuracy = {
-    "decision_tree": 0.9659,
-    "random_forest": 0.9749,
-    "naive_bays": 0.8879,
-    "svm":0.9821,
-    "mlp":0.9856,
-    "logistic_regression":0.9659,
-    "bagging_classifier":0.96502
+    "decision_tree": 0.89,
+    "random_forest": 0.92,
+    "naive_bays": 0.81,
+    "SVM": 0.71,
+    "MLP": 0.73,
+    "logistic_regression": 0.85,
+    # "bagging_classifier": 0.96502,
 }
 
 precision = {
-    "decision_tree": 0.96,
-    "random_forest": 1.0,
-    "naive_bays": 0.56,
-    "svm":0.99,
-    "mlp":1.0,
-    "logistic_regression":1.0,
-    "bagging_classifier": 0.95
+    "decision_tree": 0.92,
+    "random_forest": 0.94,
+    "naive_bays": 0.83,
+    "SVM": 0.71,
+    "MLP": 0.67,
+    "logistic_regression": 0.87,
+    # "bagging_classifier": 0.95,
 }
 
-reacall = {
-    "decision_tree": 0.7870,
-    "random_forest": 0.8193,
-    "naive_bays": 0.9032,
-    "svm":0.8774,
-    "mlp":0.8968,
-    "logistic_regression":0.75489,
-    "bagging_classifier":0.7870
+recall = {
+    "decision_tree": 0.92,
+    "random_forest": 0.95,
+    "naive_bays": 0.91,
+    "SVM": 1.0,
+    "MLP": 0.64,
+    "logistic_regression": 0.92,
+    # "bagging_classifier": 0.7870,
 }

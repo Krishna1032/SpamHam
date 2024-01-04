@@ -53,16 +53,14 @@ with st.container():
 
 with st.container():
     st.write("---")
-    st.subheader("K-nearest Neighbors")
+    st.subheader("Bagging Classifier")
     st.write(
-        """K-nearest neighbors (k-NN) is a pattern recognition algorithm that uses training datasets to find the k closest relatives in future examples. 
-
-When k-NN is used in classification, you calculate to place data within the category of its nearest neighbor. If  k = 1, then it would be placed in the class nearest 1. K is classified by a plurality poll of its neighbors.
+        """Bagging (or Bootstrap aggregating) is a type of ensemble learning in which multiple base models are trained independently in parallel on different subsets of the training data. Each subset is generated using bootstrap sampling, in which data points are picked at random with replacement. In the case of the Bagging classifier, the final prediction is made by aggregating the predictions of the all-base model, using majority voting. In the case of regression, the final prediction is made by averaging the predictions of the all-base model, and that is known as bagging regression.
 
     """
     )
-    lottie_animation = load_lottie("./animation/robot.json")
-    st_lottie(lottie_animation, height=350, width=350, key="robot")
+
+    st.image("./animation/bagging-classifier.png")
 
     st.write("---")
     st.subheader("Decision Tree")
@@ -81,8 +79,46 @@ To continue with the sports example, this is how the decision tree works:"""
 
 It, essentially, averages your data to connect it to the nearest tree on the data scale. Random forest models are helpful as they remedy for the decision tree’s problem of “forcing” data points within a category unnecessarily. """
     )
+with st.container():
+    st.write("---")
+    st.subheader("MLP (Multi-layer Perceptron )")
+    st.write(
+        """Multi-layer perception is also known as MLP. It is fully connected dense layers, which transform any input dimension to the desired dimension. A multi-layer perception is a neural network that has multiple layers. To create a neural network we combine neurons together so that the outputs of some neurons are inputs of other neurons.
 
-    st.image("./animation/random_forest.png")
+A gentle introduction to neural networks and TensorFlow can be found here:
+
+Neural Networks
+Introduction to TensorFlow
+A multi-layer perceptron has one input layer and for each input, there is one neuron(or node), it has one output layer with a single node for each output and it can have any number of hidden layers and each hidden layer can have any number of nodes. A schematic diagram of a Multi-Layer Perceptron (MLP) is depicted below.
+
+    """
+    )
+
+    st.image("./animation/nodeNeural.jpg")
+
+    st.write("---")
+    st.subheader("Decision Tree")
+    st.write(
+        """A decision tree is a supervised learning algorithm that is perfect for classification problems, as it’s able to order classes on a precise level. It works like a flow chart, separating data points into two similar categories at a time from the “tree trunk” to “branches,” to “leaves,” where the categories become more finitely similar. This creates categories within categories, allowing for organic classification with limited human supervision.
+
+To continue with the sports example, this is how the decision tree works:"""
+    )
+
+    st.image("./animation/decision-tree-sports.webp")
+
+    st.write("---")
+    st.subheader("Random Forest")
+    st.write(
+        """The random forest algorithm is an expansion of decision tree, in that you first construct a multitude of decision trees with training data, then fit your new data within one of the trees as a “random forest.”
+
+It, essentially, averages your data to connect it to the nearest tree on the data scale. Random forest models are helpful as they remedy for the decision tree’s problem of “forcing” data points within a category unnecessarily. """
+    )
+    with st.container():
+        col1, col2 = st.columns([4, 2])
+        col1.image("./animation/random_forest.png")
+        with col2:
+            lottie_animation = load_lottie("./animation/robot.json")
+            st_lottie(lottie_animation, height=350, width=350, key="robot")
 
     st.write("---")
     st.subheader("Support Vector Machines")
