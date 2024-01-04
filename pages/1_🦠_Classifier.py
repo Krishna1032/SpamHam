@@ -1,5 +1,5 @@
 import streamlit as st
-from spam_classifier import SpamClassifier
+from spam_classifier import SpamClassifier  # Adjust the import path as needed
 from sklearn.metrics import accuracy_score, precision_score, recall_score
 from email_extract import parse_email  # Assuming you have a function to parse email
 from utils import load_lottie
@@ -8,7 +8,6 @@ from streamlit_lottie import st_lottie
 st.set_page_config(page_title="Classifier", page_icon=":ninja:", layout="wide")
 
 st.title("Email Classifier With Machine Learning")
-
 
 def main():
     spam_classifier = SpamClassifier()
@@ -22,20 +21,14 @@ def main():
         feature_extraction,
     ) = spam_classifier.vectorize_text(X_train, X_test)
 
-    # Train models (you can skip this if you have already trained the models)
-
-    # Load trained models
-    logistic_regression_model = spam_classifier.train_logistic_regression(
-        X_train_features, Y_train
-    )
-    decision_tree_model = spam_classifier.train_decision_tree(X_train_features, Y_train)
-    random_forest_model = spam_classifier.train_random_forest(X_train_features, Y_train)
-    bagging_classifier_model = spam_classifier.train_bagging_classifier(
-        X_train_features, Y_train
-    )
-    GaussianNB_model = spam_classifier.train_GaussianNB(X_train_features, Y_train)
-    svm_model = spam_classifier.train_svm(X_train_features, Y_train)
-    # mlp_model = spam_classifier.train_mlp(X_train_features,Y_train)
+    # Load trained models and common feature extraction instance
+    logistic_regression_model, _ = spam_classifier.load_model_and_feature_extraction("logistic_regression_model.joblib", "common_feature_extraction.joblib")
+    decision_tree_model, _ = spam_classifier.load_model_and_feature_extraction("decision_tree_model.joblib", "common_feature_extraction.joblib")
+    random_forest_model, _ = spam_classifier.load_model_and_feature_extraction("random_forest_model.joblib", "common_feature_extraction.joblib")
+    bagging_classifier_model, _ = spam_classifier.load_model_and_feature_extraction("bagging_classifier_model.joblib", "common_feature_extraction.joblib")
+    GaussianNB_model, _ = spam_classifier.load_model_and_feature_extraction("gaussian_nb_model.joblib", "common_feature_extraction.joblib")
+    svm_model, _ = spam_classifier.load_model_and_feature_extraction("svm_model.joblib", "common_feature_extraction.joblib")
+    mlp_model, _ = spam_classifier.load_model_and_feature_extraction("mlp_model.joblib", "common_feature_extraction.joblib")
 
     with st.container():
         st.write("---")
@@ -78,17 +71,6 @@ def main():
                 )
                 st.success(f"Prediction (Decision Tree): {result}")
 
-            # Evaluate the model on the test set
-            # decision_tree_predict = decision_tree_model.predict(X_test_features)
-            # accuracy = accuracy_score(Y_test, Y_test_predicted)
-            # precision = precision_score(Y_test, Y_test_predicted)
-            # recall = recall_score(Y_test, Y_test_predicted)
-
-            # # Display metrics
-            # st.info(f"Accuracy (Decision Tree): {accuracy:.2f}")
-            # st.info(f"Precision Decision Tree): {precision:.2f}")
-            # st.info(f"Recall (Decision Tree): {recall:.2f}")
-
             if st.button("Naive Bays"):
                 input_data_features = feature_extraction.transform([user_input])
                 result = spam_classifier.predict_and_display(
@@ -110,20 +92,8 @@ def main():
                 )
                 st.success(f"Prediction (MLP): {result}")
 
-            def prediction_status(model):
-                prediction = model.predict(X_test_features.toarray())
-                accuracy = accuracy_score(Y_test, prediction)
-                precision = precision_score(Y_test, prediction)
-                recall = recall_score(Y_test, prediction)
-                return accuracy, precision, recall
-
-            # print (prediction_status(decision_tree_model))
-            # print (prediction_status(random_forest_model))
-            # print (prediction_status(GaussianNB_model))
-            # print (prediction_status(svm_model))
-            # print (prediction_status(mlp_model))
-            # print (prediction_status(logistic_regression_model))
-            # print (prediction_status(bagging_classifier_model))
+            if st.button("Show Results for All Models"):
+                show_results_for_all_models(spam_classifier, user_input, feature_extraction)
 
         with col2:
             lottie_animation = load_lottie("./animation/classifier.json")
@@ -142,7 +112,6 @@ def main():
             st.success("File Uploaded Successfully!")
 
             # Parse email or text based on file type
-
             email_data = parse_email(uploaded_file)
 
             subject_text = (
@@ -196,7 +165,7 @@ def main():
                 result = spam_classifier.predict_and_display(
                     decision_tree_model, email_text, feature_extraction
                 )
-                st.success(f"Prediction (Random Forest): {result}")
+                st.success(f"Prediction (Decision Tree): {result}")
 
             if st.button("Naive Bays", key="naive_bays"):
                 input_data_features = feature_extraction.transform([email_text])
@@ -217,14 +186,36 @@ def main():
                 result = spam_classifier.predict_and_display(
                     mlp_model, email_text, feature_extraction
                 )
-                st.success(f"Prediction (SVM): {result}")
+                st.success(f"Prediction (MLP): {result}")
+                
+            if st.button("Show Results for All Models", key="all"):
+                show_results_for_all_models(spam_classifier, email_text, feature_extraction)
 
-            # To check in terminal
-            prediction_result = spam_classifier.predict_and_display(
-                logistic_regression_model, email_text, feature_extraction
-            )
-            print(f"The email is predicted as: {prediction_result}")
+            #  To check in terminal
+            # prediction_result = spam_classifier.predict_and_display(
+            #     logistic_regression_model, email_text, feature_extraction
+            # )
+            # print(f"The email is predicted as: {prediction_result}")
 
+def show_results_for_all_models(spam_classifier, input_text, feature_extraction):
+    models = {
+        "Logistic Regression": spam_classifier.load_model("logistic_regression_model.joblib"),
+        "Bagging Classifier": spam_classifier.load_model("bagging_classifier_model.joblib"),
+        "Random Forest": spam_classifier.load_model("random_forest_model.joblib"),
+        "Decision Tree": spam_classifier.load_model("decision_tree_model.joblib"),
+        "Naive Bays": spam_classifier.load_model("gaussian_nb_model.joblib"),
+        "SVM": spam_classifier.load_model("svm_model.joblib"),
+        "MLP": spam_classifier.load_model("mlp_model.joblib"),
+    }
+
+    with st.container():
+        st.write("---")
+        st.write("## Results for All Models")
+
+        for model_name, model in models.items():
+            input_data_features = feature_extraction.transform([input_text])
+            result = spam_classifier.predict_and_display(model, input_data_features, feature_extraction)
+            st.info(f"{model_name}: {result}")
 
 if __name__ == "__main__":
     main()
