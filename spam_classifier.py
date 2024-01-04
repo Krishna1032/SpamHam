@@ -18,6 +18,7 @@ from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
 
 from sklearn.metrics import accuracy_score, precision_score, recall_score
+import joblib
 
 
 class SpamClassifier:
@@ -84,11 +85,11 @@ class SpamClassifier:
         model = SVC(kernel="linear", random_state=42)
         model.fit(X_train_features, Y_train)
         return model
-
-    # def train_mlp(self, X_train_feature, Y_train):
-    #     model = MLPClassifier()
-    #     model.fit(X_train_feature, Y_train)
-    #     return model
+    
+    def train_mlp(self, X_train_feature, Y_train):
+        model = MLPClassifier()
+        model.fit(X_train_feature, Y_train)
+        return model
 
     def calculate_metrics(self, model, X_test_features, Y_test):
         prediction = model.predict(X_test_features)
@@ -108,3 +109,55 @@ class SpamClassifier:
             "ham" if prediction[0] == 0 else "spam"
         )  # Reverse the encoding for display
         return result
+    
+    def save_model(self, model, filename):
+        joblib.dump(model, filename)
+
+    def load_model(self, filename):
+        return joblib.load(filename)
+
+    def save_feature_extraction(self, feature_extraction, filename):
+        joblib.dump(feature_extraction, filename)
+
+    def load_feature_extraction(self, filename):
+        return joblib.load(filename)
+
+    def save_model_and_feature_extraction(self, model, feature_extraction, model_filename, feature_extraction_filename):
+        self.save_model(model, model_filename)
+        self.save_feature_extraction(feature_extraction, feature_extraction_filename)
+
+    def load_model_and_feature_extraction(self, model_filename, feature_extraction_filename):
+        model = self.load_model(model_filename)
+        feature_extraction = self.load_feature_extraction(feature_extraction_filename)
+        return model, feature_extraction
+
+
+    
+if __name__ == "__main__":
+    spam_classifier = SpamClassifier()
+
+    # Assuming you have trained a model (e.g., logistic regression)
+    X_train, X_test, Y_train, Y_test = spam_classifier.split_data()
+    
+    # Use a single feature extraction instance for all models
+    X_train_features, X_test_features, feature_extraction = spam_classifier.vectorize_text(X_train, X_test)
+
+    logistic_regression_model = spam_classifier.train_logistic_regression(X_train_features, Y_train)
+    decision_tree_model = spam_classifier.train_decision_tree(X_train_features, Y_train)
+    random_forest_model = spam_classifier.train_random_forest(X_train_features, Y_train)
+    bagging_classifier_model = spam_classifier.train_bagging_classifier(X_train_features, Y_train)
+    gaussian_nb_model = spam_classifier.train_GaussianNB(X_train_features, Y_train)
+    svm_model = spam_classifier.train_svm(X_train_features, Y_train)
+    mlp_model = spam_classifier.train_mlp(X_train_features, Y_train)
+
+    # Save the trained model using save_model function
+    spam_classifier.save_model(logistic_regression_model, "logistic_regression_model.joblib")
+    spam_classifier.save_model(decision_tree_model, "decision_tree_model.joblib")
+    spam_classifier.save_model(random_forest_model, "random_forest_model.joblib")
+    spam_classifier.save_model(bagging_classifier_model, "bagging_classifier_model.joblib")
+    spam_classifier.save_model(gaussian_nb_model, "gaussian_nb_model.joblib")
+    spam_classifier.save_model(svm_model, "svm_model.joblib")
+    spam_classifier.save_model(mlp_model, "mlp_model.joblib")
+
+    # Save the common feature extraction instance
+    spam_classifier.save_feature_extraction(feature_extraction, "common_feature_extraction.joblib")
